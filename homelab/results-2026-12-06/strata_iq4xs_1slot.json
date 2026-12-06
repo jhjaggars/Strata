@@ -1,0 +1,247 @@
+{
+ "base": "http://127.0.0.1:18080",
+ "model": "qwen4-35b-a3b",
+ "started": "2026-12-06T15:37:27-0500",
+ "vision": [
+  {
+   "image": "red 64x64",
+   "status": 200,
+   "answer": " red",
+   "prompt_tokens": 46,
+   "s": 0.5,
+   "error": null
+  },
+  {
+   "image": "gradient 1536x1536",
+   "status": 200,
+   "answer": " purple",
+   "prompt_tokens": 326,
+   "s": 1.5,
+   "error": null
+  }
+ ],
+ "thinking": [
+  {
+   "extra": null,
+   "status": 200,
+   "thinking_chars": 0,
+   "answer": "391",
+   "s": 0.2,
+   "error": null
+  },
+  {
+   "extra": {
+    "chat_template_kwargs": {
+     "enable_thinking": true
+    }
+   },
+   "status": 200,
+   "thinking_chars": 14,
+   "answer": "391",
+   "s": 0.2,
+   "error": null
+  },
+  {
+   "extra": {
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    }
+   },
+   "status": 200,
+   "thinking_chars": 0,
+   "answer": "391",
+   "s": 0.1,
+   "error": null
+  },
+  {
+   "extra": {
+    "reasoning_effort": "off"
+   },
+   "status": 200,
+   "thinking_chars": 0,
+   "answer": "391",
+   "s": 0.1,
+   "error": null
+  },
+  {
+   "extra": {
+    "reasoning_effort": "high"
+   },
+   "status": 200,
+   "thinking_chars": 14,
+   "answer": "391",
+   "s": 0.2,
+   "error": null
+  },
+  {
+   "extra": {
+    "reasoning_effort": "low"
+   },
+   "status": 200,
+   "thinking_chars": 4,
+   "answer": "391",
+   "s": 0.2,
+   "error": null
+  },
+  {
+   "extra": {
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    },
+    "reasoning_effort": "high"
+   },
+   "status": 200,
+   "thinking_chars": 0,
+   "answer": "391",
+   "s": 0.1,
+   "error": null
+  },
+  {
+   "extra": {
+    "chat_template_kwargs": {
+     "enable_thinking": true
+    },
+    "reasoning_effort": "off"
+   },
+   "status": 200,
+   "thinking_chars": 0,
+   "answer": "391",
+   "s": 0.1,
+   "error": null
+  }
+ ],
+ "tools": [
+  {
+   "extra": {
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    }
+   },
+   "status": 200,
+   "n_calls": 1,
+   "names": [
+    "bash"
+   ],
+   "args": [
+    {
+     "command": "find /etc -type f | wc -l"
+    }
+   ],
+   "finish": "tool_calls",
+   "s": 0.6,
+   "content": "",
+   "error": null
+  },
+  {
+   "extra": {
+    "reasoning_effort": "high"
+   },
+   "status": 200,
+   "n_calls": 1,
+   "names": [
+    "bash"
+   ],
+   "args": [
+    {
+     "command": "find /etc -type f | wc -l"
+    }
+   ],
+   "finish": "tool_calls",
+   "s": 0.4,
+   "content": "",
+   "error": null
+  }
+ ],
+ "prefill": {
+  "status": 200,
+  "ttft_s": 4.707,
+  "wall_s": 4.8,
+  "completion_tokens": 21,
+  "prompt_tokens": 21177,
+  "chunks": 20,
+  "finish": "stop",
+  "answer": "**1,400 lines** (line 0 through line 1399).",
+  "decode_tok_s": 262.4,
+  "prefill_tok_s_client": 4499.0,
+  "timings": {
+   "cache_n": 0,
+   "prompt_n": 21177,
+   "prompt_ms": 4683.3,
+   "prompt_per_token_ms": 0.221,
+   "prompt_per_second": 4521.8,
+   "predicted_n": 21,
+   "predicted_ms": 94.0,
+   "predicted_per_token_ms": 4.476,
+   "predicted_per_second": 223.4,
+   "draft_n": 15,
+   "draft_n_accepted": 12
+  }
+ },
+ "decode1": {
+  "status": 200,
+  "ttft_s": 0.279,
+  "wall_s": 3.32,
+  "completion_tokens": 600,
+  "prompt_tokens": 38,
+  "chunks": 589,
+  "finish": "length",
+  "answer": "## How Hash Tables Work\n\nA hash table is a data structure that stores key-value ",
+  "decode_tok_s": 196.9,
+  "prefill_tok_s_client": 136.0,
+  "timings": {
+   "cache_n": 0,
+   "prompt_n": 38,
+   "prompt_ms": 267.8,
+   "prompt_per_token_ms": 7.047,
+   "prompt_per_second": 141.9,
+   "predicted_n": 600,
+   "predicted_ms": 3048.4,
+   "predicted_per_token_ms": 5.081,
+   "predicted_per_second": 196.8,
+   "draft_n": 411,
+   "draft_n_accepted": 287
+  }
+ },
+ "decode2": {
+  "statuses": [
+   200,
+   200
+  ],
+  "completion_tokens": 837,
+  "wall_s": 5.1,
+  "aggregate_tok_s": 163.4,
+  "per_stream_tok_s": [
+   174.0,
+   174.1
+  ],
+  "ttft_s": [
+   0.143,
+   2.639
+  ],
+  "errors": []
+ },
+ "decode4": {
+  "statuses": [
+   200,
+   200,
+   200,
+   200
+  ],
+  "completion_tokens": 1609,
+  "wall_s": 10.1,
+  "aggregate_tok_s": 158.9,
+  "per_stream_tok_s": [
+   177.1,
+   177.6,
+   172.3,
+   146.7
+  ],
+  "ttft_s": [
+   2.544,
+   0.041,
+   5.027,
+   7.489
+  ],
+  "errors": []
+ }
+}

@@ -1,0 +1,23 @@
+{
+ "status": 200,
+ "prompt_tokens": 282477,
+ "expected": "MARMOT-9067",
+ "answer": "MARMOT-9067",
+ "found": true,
+ "wall_s": 155.6,
+ "timings": {
+  "cache_n": 0,
+  "prompt_n": 282477,
+  "prompt_ms": 155223.2,
+  "prompt_per_token_ms": 0.55,
+  "prompt_per_second": 1819.8,
+  "predicted_n": 9,
+  "predicted_ms": 203.9,
+  "predicted_per_token_ms": 22.656,
+  "predicted_per_second": 44.1,
+  "draft_n": 6,
+  "draft_n_accepted": 6
+ },
+ "lines": 16400,
+ "depth": 0.37
+}

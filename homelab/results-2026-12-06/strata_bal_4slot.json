@@ -1,0 +1,157 @@
+{
+ "base": "http://127.0.0.1:18080",
+ "model": "qwen4-35b-a3b",
+ "started": "2026-12-06T15:00:34-0500",
+ "decode1": {
+  "status": 200,
+  "ttft_s": 0.215,
+  "wall_s": 9.58,
+  "completion_tokens": 586,
+  "prompt_tokens": 38,
+  "chunks": 575,
+  "finish": "stop",
+  "answer": "## Understanding Hash Tables\n\nA hash table is one of the most widely used data s",
+  "decode_tok_s": 62.5,
+  "prefill_tok_s_client": 177.0,
+  "timings": {
+   "cache_n": 0,
+   "prompt_n": 38,
+   "prompt_ms": 162.6,
+   "prompt_per_token_ms": 4.279,
+   "prompt_per_second": 233.7,
+   "predicted_n": 586,
+   "predicted_ms": 9357.1,
+   "predicted_per_token_ms": 15.968,
+   "predicted_per_second": 62.6,
+   "draft_n": 0,
+   "draft_n_accepted": 0
+  }
+ },
+ "decode2": {
+  "statuses": [
+   200,
+   200
+  ],
+  "completion_tokens": 801,
+  "wall_s": 8.3,
+  "aggregate_tok_s": 97.1,
+  "per_stream_tok_s": [
+   50.5,
+   55.0
+  ],
+  "ttft_s": [
+   0.169,
+   0.369
+  ],
+  "errors": []
+ },
+ "decode4": {
+  "statuses": [
+   200,
+   200,
+   200,
+   200
+  ],
+  "completion_tokens": 1593,
+  "wall_s": 12.9,
+  "aggregate_tok_s": 123.1,
+  "per_stream_tok_s": [
+   33.6,
+   33.7,
+   34.2,
+   34.3
+  ],
+  "ttft_s": [
+   0.785,
+   0.427,
+   1.431,
+   1.166
+  ],
+  "errors": []
+ },
+ "prefill": {
+  "status": 200,
+  "ttft_s": 13.881,
+  "wall_s": 14.17,
+  "completion_tokens": 22,
+  "prompt_tokens": 21233,
+  "chunks": 21,
+  "finish": "stop",
+  "answer": "**1,400 lines** (line 0 through line 1,399).",
+  "decode_tok_s": 74.8,
+  "prefill_tok_s_client": 1530.0,
+  "timings": {
+   "cache_n": 0,
+   "prompt_n": 21233,
+   "prompt_ms": 13841.5,
+   "prompt_per_token_ms": 0.652,
+   "prompt_per_second": 1534.0,
+   "predicted_n": 22,
+   "predicted_ms": 285.2,
+   "predicted_per_token_ms": 12.964,
+   "predicted_per_second": 77.1,
+   "draft_n": 0,
+   "draft_n_accepted": 0
+  }
+ },
+ "vision": [
+  {
+   "image": "red 64x64",
+   "status": 200,
+   "answer": " red",
+   "prompt_tokens": 46,
+   "s": 17.6,
+   "error": null
+  },
+  {
+   "image": "gradient 1536x1536",
+   "status": 200,
+   "answer": " Purple",
+   "prompt_tokens": 1061,
+   "s": 61.7,
+   "error": null
+  }
+ ],
+ "tools": [
+  {
+   "extra": {
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    }
+   },
+   "status": 200,
+   "n_calls": 1,
+   "names": [
+    "bash"
+   ],
+   "args": [
+    {
+     "command": "find /etc -type f | wc -l"
+    }
+   ],
+   "finish": "tool_calls",
+   "s": 0.7,
+   "content": "",
+   "error": null
+  },
+  {
+   "extra": {
+    "reasoning_effort": "high"
+   },
+   "status": 200,
+   "n_calls": 1,
+   "names": [
+    "bash"
+   ],
+   "args": [
+    {
+     "command": "find /etc -type f 2>/dev/null | wc -l"
+    }
+   ],
+   "finish": "tool_calls",
+   "s": 0.8,
+   "content": "I'll check that for you.",
+   "error": null
+  }
+ ]
+}

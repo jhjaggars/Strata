@@ -1,0 +1,205 @@
+{
+ "base": "http://127.0.0.1:18080",
+ "model": "qwen4-35b-a3b",
+ "started": "2026-12-06T14:56:49-0500",
+ "vision": [
+  {
+   "image": "red 64x64",
+   "status": 200,
+   "answer": " red",
+   "prompt_tokens": 46,
+   "s": 7.4,
+   "error": null
+  },
+  {
+   "image": "gradient 1536x1536",
+   "status": 200,
+   "answer": " Purple",
+   "prompt_tokens": 1061,
+   "s": 17.2,
+   "error": null
+  }
+ ],
+ "thinking": [
+  {
+   "extra": null,
+   "status": 200,
+   "thinking_chars": 0,
+   "answer": "391",
+   "s": 0.2,
+   "error": null
+  },
+  {
+   "extra": {
+    "chat_template_kwargs": {
+     "enable_thinking": true
+    }
+   },
+   "status": 200,
+   "thinking_chars": 14,
+   "answer": "391",
+   "s": 0.3,
+   "error": null
+  },
+  {
+   "extra": {
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    }
+   },
+   "status": 200,
+   "thinking_chars": 0,
+   "answer": "391",
+   "s": 0.2,
+   "error": null
+  },
+  {
+   "extra": {
+    "reasoning_effort": "off"
+   },
+   "status": 200,
+   "thinking_chars": 0,
+   "answer": "391",
+   "s": 0.2,
+   "error": null
+  },
+  {
+   "extra": {
+    "reasoning_effort": "high"
+   },
+   "status": 200,
+   "thinking_chars": 14,
+   "answer": "391",
+   "s": 0.3,
+   "error": null
+  },
+  {
+   "extra": {
+    "reasoning_effort": "low"
+   },
+   "status": 200,
+   "thinking_chars": 0,
+   "answer": "391",
+   "s": 0.2,
+   "error": null
+  },
+  {
+   "extra": {
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    },
+    "reasoning_effort": "high"
+   },
+   "status": 200,
+   "thinking_chars": 0,
+   "answer": "391",
+   "s": 0.2,
+   "error": null
+  },
+  {
+   "extra": {
+    "chat_template_kwargs": {
+     "enable_thinking": true
+    },
+    "reasoning_effort": "off"
+   },
+   "status": 200,
+   "thinking_chars": 0,
+   "answer": "391",
+   "s": 0.2,
+   "error": null
+  }
+ ],
+ "tools": [
+  {
+   "extra": {
+    "chat_template_kwargs": {
+     "enable_thinking": false
+    }
+   },
+   "status": 200,
+   "n_calls": 1,
+   "names": [
+    "bash"
+   ],
+   "args": [
+    {
+     "command": "find /etc -type f | wc -l"
+    }
+   ],
+   "finish": "tool_calls",
+   "s": 0.5,
+   "content": "",
+   "error": null
+  },
+  {
+   "extra": {
+    "reasoning_effort": "high"
+   },
+   "status": 200,
+   "n_calls": 1,
+   "names": [
+    "bash"
+   ],
+   "args": [
+    {
+     "command": "find /etc -type f 2>/dev/null | wc -l"
+    }
+   ],
+   "finish": "tool_calls",
+   "s": 0.6,
+   "content": "I'll check that for you.",
+   "error": null
+  }
+ ],
+ "prefill": {
+  "status": 200,
+  "ttft_s": 8.903,
+  "wall_s": 9.13,
+  "completion_tokens": 22,
+  "prompt_tokens": 21212,
+  "chunks": 21,
+  "finish": "stop",
+  "answer": "**1,400 lines** (line 0 through line 1,399).",
+  "decode_tok_s": 92.3,
+  "prefill_tok_s_client": 2383.0,
+  "timings": {
+   "cache_n": 0,
+   "prompt_n": 21212,
+   "prompt_ms": 8786.0,
+   "prompt_per_token_ms": 0.414,
+   "prompt_per_second": 2414.3,
+   "predicted_n": 22,
+   "predicted_ms": 227.8,
+   "predicted_per_token_ms": 10.355,
+   "predicted_per_second": 96.6,
+   "draft_n": 16,
+   "draft_n_accepted": 14
+  }
+ },
+ "decode1": {
+  "status": 200,
+  "ttft_s": 0.129,
+  "wall_s": 5.67,
+  "completion_tokens": 586,
+  "prompt_tokens": 38,
+  "chunks": 575,
+  "finish": "stop",
+  "answer": "## Understanding Hash Tables\n\nA hash table is one of the most widely used data s",
+  "decode_tok_s": 105.6,
+  "prefill_tok_s_client": 294.0,
+  "timings": {
+   "cache_n": 0,
+   "prompt_n": 38,
+   "prompt_ms": 109.4,
+   "prompt_per_token_ms": 2.879,
+   "prompt_per_second": 347.3,
+   "predicted_n": 586,
+   "predicted_ms": 5541.1,
+   "predicted_per_token_ms": 9.456,
+   "predicted_per_second": 105.8,
+   "draft_n": 479,
+   "draft_n_accepted": 305
+  }
+ }
+}

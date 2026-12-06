@@ -1,0 +1,115 @@
+{
+ "base": "http://127.0.0.1:18080",
+ "model": "qwen4-35b-a3b",
+ "started": "2026-12-06T15:39:59-0500",
+ "decode1": {
+  "status": 200,
+  "ttft_s": 0.159,
+  "wall_s": 3.21,
+  "completion_tokens": 600,
+  "prompt_tokens": 38,
+  "chunks": 589,
+  "finish": "length",
+  "answer": "## How Hash Tables Work\n\nA hash table is a data structure that stores key-value ",
+  "decode_tok_s": 196.2,
+  "prefill_tok_s_client": 239.0,
+  "timings": {
+   "cache_n": 0,
+   "prompt_n": 38,
+   "prompt_ms": 127.9,
+   "prompt_per_token_ms": 3.366,
+   "prompt_per_second": 297.1,
+   "predicted_n": 600,
+   "predicted_ms": 3067.3,
+   "predicted_per_token_ms": 5.112,
+   "predicted_per_second": 195.6,
+   "draft_n": 411,
+   "draft_n_accepted": 287
+  }
+ },
+ "decode2": {
+  "statuses": [
+   200,
+   200
+  ],
+  "completion_tokens": 790,
+  "wall_s": 3.8,
+  "aggregate_tok_s": 210.7,
+  "per_stream_tok_s": [
+   113.4,
+   108.9
+  ],
+  "ttft_s": [
+   0.243,
+   0.111
+  ],
+  "errors": []
+ },
+ "decode4": {
+  "statuses": [
+   200,
+   200,
+   200,
+   200
+  ],
+  "completion_tokens": 1527,
+  "wall_s": 5.2,
+  "aggregate_tok_s": 293.8,
+  "per_stream_tok_s": [
+   82.2,
+   77.3,
+   82.8,
+   79.9
+  ],
+  "ttft_s": [
+   0.042,
+   0.086,
+   0.328,
+   0.198
+  ],
+  "errors": []
+ },
+ "prefill": {
+  "status": 200,
+  "ttft_s": 10.595,
+  "wall_s": 10.72,
+  "completion_tokens": 21,
+  "prompt_tokens": 21202,
+  "chunks": 20,
+  "finish": "stop",
+  "answer": "**1,400 lines** (numbered 0 through 1399).",
+  "decode_tok_s": 184.6,
+  "prefill_tok_s_client": 2001.0,
+  "timings": {
+   "cache_n": 0,
+   "prompt_n": 21202,
+   "prompt_ms": 10571.4,
+   "prompt_per_token_ms": 0.499,
+   "prompt_per_second": 2005.6,
+   "predicted_n": 21,
+   "predicted_ms": 129.1,
+   "predicted_per_token_ms": 6.148,
+   "predicted_per_second": 162.7,
+   "draft_n": 17,
+   "draft_n_accepted": 11
+  }
+ },
+ "vision": [
+  {
+   "image": "red 64x64",
+   "status": 200,
+   "answer": " red",
+   "prompt_tokens": 46,
+   "s": 0.7,
+   "error": null
+  },
+  {
+   "image": "gradient 1536x1536",
+   "status": 200,
+   "answer": " purple",
+   "prompt_tokens": 326,
+   "s": 1.5,
+   "error": null
+  }
+ ]
+}

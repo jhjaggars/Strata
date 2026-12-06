@@ -1,0 +1,23 @@
+{
+ "status": 200,
+ "prompt_tokens": 522296,
+ "expected": "PELICAN-4128",
+ "answer": "PELICAN-4128",
+ "found": true,
+ "wall_s": 350.3,
+ "timings": {
+  "cache_n": 0,
+  "prompt_n": 522296,
+  "prompt_ms": 349538.0,
+  "prompt_per_token_ms": 0.669,
+  "prompt_per_second": 1494.2,
+  "predicted_n": 9,
+  "predicted_ms": 213.7,
+  "predicted_per_token_ms": 23.744,
+  "predicted_per_second": 42.1,
+  "draft_n": 6,
+  "draft_n_accepted": 6
+ },
+ "lines": 29800,
+ "depth": 0.61
+}

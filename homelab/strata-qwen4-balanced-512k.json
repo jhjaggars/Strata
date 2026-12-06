@@ -1,0 +1,51 @@
+{
+ "exe": "component:strata-q4-lite/strata-q4-lite",
+ "args": [
+  "--model",
+  "/srv/strata/data-q4/models/qwen4-35b-a3b/Qwen4-35B-A3B-Balanced.strata",
+  "--ple-gguf",
+  "/srv/strata/data-q4/models/qwen4-35b-a3b/Qwen4-35B-A3B-PLE-Q8_0.gguf",
+  "--max-ctx",
+  "524288",
+  "--kv",
+  "int8",
+  "--vision",
+  "/srv/strata/data-q4/models/qwen4-35b-a3b/Qwen4-35B-A3B-Vision.strata"
+ ],
+ "cwd": "/srv/strata/Strata-q4/terminal",
+ "tokenizer": "/srv/strata/data-q4/packs/qwen4-35b-a3b-balanced/tokenizer",
+ "model_name": "qwen4-35b-a3b-balanced",
+ "arch": "qwen4exp_q4_lite",
+ "log": "/srv/strata/Strata-q4/terminal/strata-qwen4-35b-a3b-balanced.log",
+ "lib_dirs": [],
+ "port": 8080,
+ "drafting": "mtp",
+ "effort": "off",
+ "thinking": "off",
+ "ui_thinking_written": "on",
+ "qwen4_mtp": "/srv/strata/data-q4/models/qwen4-35b-a3b/Qwen4-35B-A3B-MTP.strata",
+ "qwen4_mtp_mode": "on",
+ "gpu": 0,
+ "gpus_asked": true,
+ "open_browser": false,
+ "shape_title": "Qwen Qwen4-35B-A3B",
+ "sampling": {
+  "temperature": 1.0,
+  "top_p": 0.95,
+  "top_k": 20,
+  "min_p": 0.0
+ },
+ "args_written": [
+  "--model",
+  "/srv/strata/data-q4/models/qwen4-35b-a3b/Qwen4-35B-A3B-Balanced.strata",
+  "--ple-gguf",
+  "/srv/strata/data-q4/models/qwen4-35b-a3b/Qwen4-35B-A3B-PLE-Q8_0.gguf",
+  "--max-ctx",
+  "262144",
+  "--kv",
+  "int8",
+  "--vision",
+  "/srv/strata/data-q4/models/qwen4-35b-a3b/Qwen4-35B-A3B-Vision.strata"
+ ],
+ "state_epoch": 1
+}
