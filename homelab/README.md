@@ -169,9 +169,10 @@ and no eval run returned tool markup as text. The bug was not hit; it is still o
 - **Balanced is slower than our llama.cpp** on every speed number except long context, and 4 slots cost it a
   lot (experts spill to RAM: 94% -> 77% on the card). It is built for a 24 GB card with nothing else; the GGUF
   build is the one that fits a 3090 well.
-- **Pictures are slow on Strata.** The GGUF build's reader runs on the CPU (20 s for a 1536x1536 image at 4096
-  tokens vs 1.9 s on llama.cpp); Balanced reads on the GPU but only 1,061 tokens and 17-62 s. The GGUF default of
-  300 image tokens is far too low for OCR (see the October finding above).
+- **Pictures are slow on Strata by default.** Setup writes the GGUF build's reader with `"gpu": false` (upstream's
+  choice, docs/QWEN4_35B.md section 10): 20 s for a 1536x1536 image at 4096 tokens vs 1.9 s on llama.cpp. Balanced
+  reads on the GPU but only 1,061 tokens and 17-62 s. The GGUF default of 300 image tokens is far too low for OCR
+  (see the October finding above). **Fix: `"gpu": true`** (second window, below).
 - **RAM.** The PLE table is locked in RAM (Q8_0, 20.3 GiB) plus pinned experts; with the qemu VM running, adell
   had 4-9 GB available during the trial. `--ple q4` halves the table (not tried).
 - `setup` picks MTP and pictures from *free* VRAM: run it with the GPU free, or fix `drafting` by hand.
@@ -179,3 +180,20 @@ and no eval run returned tool markup as text. The bug was not hit; it is still o
 - The thinking switches differ from our patched template: `enable_thinking:false + reasoning_effort:high` does
   not think on Strata (it does on llama.cpp's patched template).
 - Stopping the service prints a `BrokenPipeError` traceback and exits 1 (harmless).
+
+### Pictures on the GPU (second window, 16:32-16:35 EST)
+
+`strata-qwen4-ud-iq4_xs-4slot-gpuvision.json`: the UD-IQ4_XS 4-slot 262K config with `vision.gpu` true and
+`vision.max_tokens` 4096. The released `strata-vision` (0.1.75.1 package) is CUDA-linked and reads Qwen4's mmproj
+on the GPU.
+
+| | reader on CPU | reader on GPU |
+| --- | ---: | ---: |
+| 1536x1536 image (2,341 tokens) | 20 s | **1.9 s** first, 0.8 s second |
+| VRAM of the reader | 0 | 1,516 MiB (peak 23,589 MiB total) |
+| experts on the card | 10,240 (all) | 9,332 (91%) |
+| decode, 1 stream | 196 tok/s | 191 |
+| 4 streams total (each) | 294 (77-83) | 264 (72-80) |
+| cold prefill 21.2K | 4,571-4,585 tok/s | 4,534 |
+
+The GPU reader matches llama.cpp's picture time for ~2-10% less decode. If Strata is adopted, use it.

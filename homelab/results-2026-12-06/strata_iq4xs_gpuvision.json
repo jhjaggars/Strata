@@ -1,0 +1,97 @@
+{
+ "base": "http://127.0.0.1:18080",
+ "model": "qwen4-35b-a3b",
+ "started": "2026-12-06T16:34:22-0500",
+ "vision": [
+  {
+   "image": "red 64x64",
+   "status": 200,
+   "answer": " red",
+   "prompt_tokens": 46,
+   "s": 0.2,
+   "error": null
+  },
+  {
+   "image": "gradient 1536x1536",
+   "status": 200,
+   "answer": " purple",
+   "prompt_tokens": 2341,
+   "s": 1.9,
+   "error": null
+  }
+ ],
+ "decode1": {
+  "status": 200,
+  "ttft_s": 0.166,
+  "wall_s": 2.74,
+  "completion_tokens": 493,
+  "prompt_tokens": 38,
+  "chunks": 486,
+  "finish": "stop",
+  "answer": "## How Hash Tables Work\n\nA hash table is one of the most widely used data struct",
+  "decode_tok_s": 191.2,
+  "prefill_tok_s_client": 229.0,
+  "timings": {
+   "cache_n": 0,
+   "prompt_n": 38,
+   "prompt_ms": 152.3,
+   "prompt_per_token_ms": 4.008,
+   "prompt_per_second": 249.5,
+   "predicted_n": 493,
+   "predicted_ms": 2580.3,
+   "predicted_per_token_ms": 5.234,
+   "predicted_per_second": 191.1,
+   "draft_n": 319,
+   "draft_n_accepted": 241
+  }
+ },
+ "decode4": {
+  "statuses": [
+   200,
+   200,
+   200,
+   200
+  ],
+  "completion_tokens": 1532,
+  "wall_s": 5.8,
+  "aggregate_tok_s": 264.1,
+  "per_stream_tok_s": [
+   71.5,
+   74.3,
+   76.7,
+   80.3
+  ],
+  "ttft_s": [
+   0.176,
+   0.404,
+   0.626,
+   0.867
+  ],
+  "errors": []
+ },
+ "prefill": {
+  "status": 200,
+  "ttft_s": 4.701,
+  "wall_s": 4.82,
+  "completion_tokens": 22,
+  "prompt_tokens": 21194,
+  "chunks": 21,
+  "finish": "stop",
+  "answer": "**1,400 lines** \u2014 numbered line 0 through line 1399.",
+  "decode_tok_s": 204.4,
+  "prefill_tok_s_client": 4509.0,
+  "timings": {
+   "cache_n": 0,
+   "prompt_n": 21194,
+   "prompt_ms": 4674.0,
+   "prompt_per_token_ms": 0.221,
+   "prompt_per_second": 4534.4,
+   "predicted_n": 22,
+   "predicted_ms": 122.8,
+   "predicted_per_token_ms": 5.582,
+   "predicted_per_second": 179.2,
+   "draft_n": 16,
+   "draft_n_accepted": 11
+  }
+ }
+}
