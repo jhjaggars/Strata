@@ -47,7 +47,7 @@ The GPU is shared with llama-server, which must be held at 0 first (Flux reverts
 ```sh
 kubectl annotate deploy/llama-server -n open-webui kustomize.toolkit.fluxcd.io/reconcile=disabled --overwrite
 kubectl scale deploy/llama-server -n open-webui --replicas=0
-ssh adell 'sudo systemd-run --unit=strata-trial --uid=jhjaggars --gid=jhjaggars -p LimitMEMLOCK=infinity \
+ssh adell 'sudo systemd-run --unit=strata-trial --uid=jhjaggars --gid=jhjaggars -p LimitMEMLOCK=infinity -p CPUWeight=50 -p IOWeight=50 \
   -p WorkingDirectory=/srv/strata/Strata /bin/sh /srv/strata/Strata/run-iq3_xxs.sh'
 ```
 
@@ -128,7 +128,7 @@ The configs as measured: `strata-qwen4-balanced-512k.json`, `strata-qwen4-ud-iq4
 `--max-context 524288` and `vision.max_tokens` 4096; the 262K numbers below are with 262144).
 
 ```sh
-ssh adell 'sudo systemd-run --unit=strata-trial --uid=jhjaggars --gid=jhjaggars -p LimitMEMLOCK=infinity \
+ssh adell 'sudo systemd-run --unit=strata-trial --uid=jhjaggars --gid=jhjaggars -p LimitMEMLOCK=infinity -p CPUWeight=50 -p IOWeight=50 \
   -E HOME=/home/jhjaggars -p WorkingDirectory=/srv/strata/Strata-q4/terminal \
   /bin/sh /srv/strata/Strata-q4/terminal/run-qwen4-35b-a3b-ud-iq4_xs.sh'
 ```
@@ -197,3 +197,77 @@ on the GPU.
 | cold prefill 21.2K | 4,571-4,585 tok/s | 4,534 |
 
 The GPU reader matches llama.cpp's picture time for ~2-10% less decode. If Strata is adopted, use it.
+
+## 24-hour live test (2026-12-06 19:34 to 2026-12-07 19:41 EST): switched to Strata (user, Dec 7)
+
+Strata served all real traffic for a day: `fast`, `thinking` and llama.jaggars.cc, through the
+`llama-server-qwen4` Service. **Decision: switched to Strata (user, Dec 7).** It was not rolled back at the end,
+and it still serves. The setup is temporary, though (see "What is still temporary" below).
+
+### How it is wired today
+
+- On adell, the transient systemd unit `strata-live`, started with
+  `systemd-run --unit=strata-live ... -p LimitMEMLOCK=infinity -p CPUWeight=50 -p IOWeight=50 -p Restart=on-failure`.
+  It runs `/srv/strata/Strata-q4/terminal/run-live.sh`: `serve/server.py --engine strata --config
+  strata-qwen4-35b-a3b-ud-iq4_xs.json --host 10.42.1.1 --port 8090 --no-api-key`. It listens only on adell's
+  pod-network address, which is the same exposure the old ClusterIP had.
+- The config is `strata-qwen4-ud-iq4_xs-live.json`: UD-IQ4_XS, 262144 context, 4 slots, pictures on the GPU, plus
+  `allowed_hosts` for the Service and ingress names. Without them Strata refuses the gateway's requests.
+- In namespace open-webui: the Service `llama-server-qwen4` has no selector and points at a manual Endpoints object
+  (10.42.1.1:8090). `deploy/llama-server-qwen4` is at 0 replicas, and both carry the Flux hold
+  `kustomize.toolkit.fluxcd.io/reconcile: disabled`. The rollback steps are on adell in `/srv/strata/ROLLBACK-strata-live.md`.
+
+### The day's numbers (Strata's `/metrics` totals and journal, adell RTX 3090)
+
+| | |
+| --- | ---: |
+| requests (a handful were test requests at cutover) | 182 |
+| finished `stop`, no cancels | 182 |
+| errors, tracebacks, refused requests | 0, 0, 0 (6 refused at cutover were test requests, before the host fix) |
+| restarts | 0 (unit active since 19:36:09 Dec 6) |
+| tokens out / prompt tokens / reused from earlier turns | 44,307 / 2,888,844 / 2,063,541 (71%) |
+| decode, all requests (output tokens / decode time) | 215 tok/s |
+| decode, 79 answers of 100+ tokens | median 222, p10 184, p90 249, min 103, max 277 tok/s |
+| prefill, fresh prompt tokens / prompt time | 3,867 tok/s |
+| largest prompt | 51,967 tokens |
+| MTP draft acceptance | 78% |
+| VRAM | 23,573 MiB |
+
+The log does not mark which requests asked for thinking, so there is no thinking / non-thinking split. Nearly all
+traffic was short tool-calling turns from Honcho's deriver and dreamer, with prompts of 4K to 52K tokens.
+
+Memory on adell over the day (Prometheus node-exporter, Dec 7 00:36Z to Dec 8 00:41Z):
+- MemAvailable: median 44.8 GiB, lowest 16.3 GiB (15:03 Dec 7).
+- Memory PSI: some and full both peaked at 0.005 (12:32 Dec 7). No minute went over 0.10.
+- Swap use: 0.19 to 0.23 GiB.
+
+Strata's engine process had 10.7 GiB locked and 47 GB resident, and its cgroup used 37 GB.
+
+### Incidents
+
+- **15:49 Dec 6, before the live test:** a Strata load during the trial lined up with a full memory stall on
+  adell (PSI full 0.89 at 20:51Z, then a Prometheus scrape gap until 21:02Z). adell's API server dropped out at
+  15:50:19, and 55 pods were evicted at 15:56:09, including csb-vm. The cause is a timing match only, because adell's
+  logs from that window have rotated out. Since then, k3s has `MemoryMin=8G` (homelab #482), and Strata runs with
+  `CPUWeight=50 IOWeight=50`. Strata was not reloaded during the live test.
+- **Rejected tool calls, 05:02 and 05:03 Dec 7 (2 of 182):** both came from Honcho's dreamer
+  (`honcho-deriver`, the deduction step). After about 20 `search_memory` calls, the model wrote a
+  `create_observations_deductive` call that Strata did not read as a call of a declared tool. Strata returned it as
+  text, and Honcho took that text as the step's final answer and moved on to the next step without a retry. Those
+  two dream runs lost their deductions. This is not new with Strata: Honcho's log shows the same ending under
+  llama.cpp twice on Dec 6 (03:46Z and 13:46Z). Deductions were saved in 3 of 5 dream runs on Strata, and in 3 of 9
+  on llama.cpp. Whether Honcho leaves the tool out of that last request is not checked (I could not read its source in
+  the pod).
+- A caller sends `json_schema` response formats. Strata lacks the `jsonschema` package, so those answers are
+  only checked to be one JSON object.
+
+### What is still temporary
+
+1. `strata-live` is a transient unit. It does not survive a reboot.
+2. `/srv/strata` (LV `vg1/strata`, 200 GB XFS, 95% full) is not in fstab.
+3. The Service has no selector and points at a hand-made Endpoints object. Flux is held off the Service and the
+   Deployment, so their YAML in the homelab repo no longer matches what runs.
+4. `deploy/llama-server-qwen4` (llama.cpp) is at 0 replicas, by hand.
+5. `Restart=on-failure` reloads the model after a crash. A reload is the step that stalled adell on Dec 6.
+6. The gateway still advertises llama.cpp's window: 122,880 input tokens (`fast`) and 114,688 (`thinking`).
+   Strata allows 262,144. The PodMonitor for llama-server-qwen4 matches no pod.
